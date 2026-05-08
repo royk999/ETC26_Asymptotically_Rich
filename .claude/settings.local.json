@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -V)",
+      "Bash(pip -V)",
+      "Bash(pip install *)",
+      "Bash(python -m pytest tests/ -v --tb=short)",
+      "Bash(python src/main.py --mock --duration 30 --no-dashboard)",
+      "Bash(python src/main.py --mock --duration 3)",
+      "Bash(python -c ' *)",
+      "Bash(git remote *)"
+    ]
+  }
+}

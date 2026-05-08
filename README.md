@@ -142,9 +142,6 @@ python src/main.py --contest --host <h> --port <p> --duration 60
 ## 7. 첫 GitHub push
 
 ```bash
-# 0) 프로젝트 루트에서
-cd "<프로젝트 루트>"
-
 # 1) git 초기화
 git init
 git branch -M main
@@ -165,7 +162,7 @@ git add CLAUDE.md README.md config.yaml requirements.txt pytest.ini conftest.py 
 git commit -m "feat: 1단계 봇 인프라 (Bond 전략 + Mock 거래소)"
 
 # 4) GitHub remote 추가 — <GITHUB_USERNAME>, <REPO_NAME> 채워 넣기
-git remote add origin https://github.com/<GITHUB_USERNAME>/<REPO_NAME>.git
+git remote add origin https://github.com/royk999/ETC26_Asymptotically_Rich.git
 
 # 5) push
 git push -u origin main
