@@ -1,0 +1,46 @@
+# ETC26 봇 설정. 핫 리로드 가능 (Ensemble이 mtime 감시).
+# WHY: 모든 튜너블 파라미터를 한 파일에 모아 당일 디버깅 시 코드 수정 없이 빠르게 조정.
+
+exchange:
+  type: mock              # mock | tcp | rest (당일 추가)
+  tick_interval_ms: 100   # on_tick 콜백 주기
+
+# Mock 거래소용 자산 정의. 실전에서는 어댑터의 assets 메타가 우선.
+assets:
+  - symbol: BOND
+    tick_size: 1.00
+    lot_size: 1
+    position_limit: 100
+    fair_price: 1000.00   # Bond 전략용 fair value
+  - symbol: NOISE1
+    tick_size: 0.10
+    lot_size: 1
+    position_limit: 50
+    fair_price: 50.00
+
+strategies:
+  bond:
+    enabled: true
+    weight: 1.0
+    delta: 1.5            # fair ± delta 가격에 호가
+    quote_size: 5         # 한 번에 거는 수량
+    refresh_ms: 500       # 자기 호가 재제출 주기
+
+risk:
+  global_kill_switch: false
+  rate_limit_per_sec: 45  # WHY: 거래소 한도 50/s 가정 → 안전마진 5
+  max_orders_in_flight: 200
+  position_limits_override: {}  # asset → int (assets의 position_limit 덮어씀)
+
+monitor:
+  log_dir: ./logs
+  dashboard_enabled: true
+  dashboard_refresh_ms: 200
+  recent_fills_window: 10
+
+mock:
+  bond_price_sigma: 0.5    # 정규분포 표준편차
+  fake_team_noise_sigma: 0.3
+  fake_team_freq_hz: 20    # 가짜 다른 팀이 호가 흔드는 빈도
+  random_walk_step: 0.05   # NOISE1용
+  initial_seed: 42
